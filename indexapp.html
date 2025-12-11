@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LifeBeacon App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+
+    /* 🔥 Splash Screen */
+    #splash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ff512f, #f09819);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      color: white;
+    }
+
+    #splash img {
+      width: 100px;
+      height: 100px;
+    }
+
+    #splash h1 {
+      margin-top: 15px;
+      font-size: 32px;
+      color: white;
+    }
+
+    /* 💜 Header */
+    header {
+      background: linear-gradient(90deg, #7b4397, #ff7eb3);
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      display: none;
+    }
+
+    /* 🌈 Navigation Bar */
+    .nav {
+      display: flex;
+      justify-content: space-around;
+      background: #fff;
+      padding: 10px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    .nav button {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      color: white;
+      transition: transform 0.2s;
+    }
+
+    /* 🌈 Each button different color */
+    .nav button:nth-child(1) { background: linear-gradient(90deg, #36d1dc, #5b86e5); } /* Home */
+    .nav button:nth-child(2) { background: linear-gradient(90deg, #ff4e50, #f44336); } /* SOS */
+    .nav button:nth-child(3) { background: linear-gradient(90deg, #ff9966, #ff5e62); } /* Risk */
+    .nav button:nth-child(4) { background: linear-gradient(90deg, #56ab2f, #a8e063); } /* Profile */
+
+    .nav button:hover {
+      transform: scale(1.1);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      padding: 20px;
+      margin-bottom: 60px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    /* 🚨 SOS Button */
+    .sos-button {
+      display: block;
+      margin: 30px auto;
+      padding: 20px 40px;
+      font-size: 22px;
+      background: linear-gradient(90deg, #ff0000, #8b0000);
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .sos-button:hover {
+      transform: scale(1.1);
+    }
+
+    /* 🩵🩷💛 Cards */
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 12px;
+      box-shadow: 0px 2px 8px rgba(0,0,0,0.2);
+    }
+
+    #home .card:nth-child(1) { background: #e3f2fd; }  /* soft blue */
+    #home .card:nth-child(2) { background: #fce4ec; }  /* soft pink */
+    #risk .card { background: #fff9c4; }               /* soft yellow */
+    #profile .card { background: #e8f5e9; }            /* soft green */
+
+    /* Profile Buttons */
+    .call-button, .save-button {
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform 0.2s;
+      display: inline-block;
+      color: white;
+    }
+
+    .call-button {
+      background: linear-gradient(90deg, #28a745, #218838);
+    }
+
+    .save-button {
+      background: linear-gradient(90deg, #007bff, #0056b3);
+    }
+
+    .call-button:hover, .save-button:hover {
+      transform: scale(1.1);
+    }
+
+    #newName, #newPhone {
+      display: block;
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔥 Splash Screen -->
+  <div id="splash">
+    <img src="https://img.icons8.com/fluency/96/heartbeat.png" alt="Logo">
+    <h1>LifeBeacon</h1>
+    <p>Smart Health & Safety Companion</p>
+  </div>
+
+  <!-- 💜 App Header -->
+  <header id="header">LifeBeacon - Home</header>
+
+  <!-- 🏠 Home Screen -->
+  <div id="home" class="screen active">
+    <div class="card">
+      <h2>Welcome to LifeBeacon</h2>
+      <p>Your smart health and safety companion.</p>
+    </div>
+    <div class="card">
+      <h3>Today's Health Status</h3>
+      <p>Heart Rate: 78 bpm</p>
+      <p>Stress Level: Normal</p>
+    </div>
+  </div>
+
+  <!-- 🚨 SOS Screen -->
+  <div id="sos" class="screen">
+    <h2>Emergency SOS</h2>
+    <p>If you are in danger, press the SOS button below.</p>
+    <button class="sos-button" onclick="sendSOS()">🚨 Send SOS</button>
+    <p id="sosStatus"></p>
+  </div>
+
+  <!-- 📊 Risk Screen -->
+  <div id="risk" class="screen">
+    <h2>Risk Monitoring</h2>
+    <div class="card">
+      <p>Suicide Risk: Low</p>
+      <p>Heart Attack Risk: Low</p>
+      <p>Stress Risk: Moderate</p>
+    </div>
+  </div>
+
+  <!-- 👤 Profile Screen -->
+  <div id="profile" class="screen">
+    <h2>User Profile</h2>
+    <div class="card">
+      <p><b>Name:</b> Shaik Rehana</p>
+      <p><b>Age:</b> 22</p>
+      <p><b>Email:</b> user@example.com</p>
+    </div>
+
+    <div class="card">
+      <h3>Emergency Contact</h3>
+      <p><b>Name:</b> <span id="contactName">Mom</span></p>
+      <p><b>Phone:</b> <span id="contactPhone">+91 9876543210</span></p>
+
+      <button class="call-button" onclick="callEmergency()">📞 Call Now</button>
+
+      <hr>
+      <h4>Update Emergency Contact</h4>
+      <input type="text" id="newName" placeholder="Enter Name">
+      <input type="text" id="newPhone" placeholder="Enter Phone Number">
+      <button class="save-button" onclick="saveContact()">💾 Save</button>
+    </div>
+  </div>
+
+  <!-- 🌈 Navigation -->
+  <div class="nav">
+    <button onclick="showScreen('home')">Home</button>
+    <button onclick="showScreen('sos')">SOS</button>
+    <button onclick="showScreen('risk')">Risk</button>
+    <button onclick="showScreen('profile')">Profile</button>
+  </div>
+
+  <script>
+    // Splash screen timer
+    window.onload = function() {
+      setTimeout(() => {
+        document.getElementById("splash").style.display = "none";
+        document.getElementById("header").style.display = "block";
+        document.querySelector(".nav").style.display = "flex";
+      }, 2000); // 2 seconds
+    };
+
+    function showScreen(screen) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screen).classList.add('active');
+      document.getElementById("header").innerText = "LifeBeacon - " + screen.charAt(0).toUpperCase() + screen.slice(1);
+    }
+
+    function sendSOS() {
+      document.getElementById("sosStatus").innerText = "🚨 SOS Alert Sent to Emergency Contacts!";
+    }
+
+    function callEmergency() {
+      let name = document.getElementById("contactName").innerText;
+      let phone = document.getElementById("contactPhone").innerText;
+      alert("📞 Calling " + name + " at " + phone);
+    }
+
+    function saveContact() {
+      let newName = document.getElementById("newName").value;
+      let newPhone = document.getElementById("newPhone").value;
+
+      if (newName && newPhone) {
+        document.getElementById("contactName").innerText = newName;
+        document.getElementById("contactPhone").innerText = newPhone;
+        document.getElementById("newName").value = "";
+        document.getElementById("newPhone").value = "";
+        alert("✅ Emergency Contact Updated!");
+      } else {
+        alert("⚠️ Please enter both name and phone number.");
+      }
+    }
+  </script>
+</body>
+</html>
